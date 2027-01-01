@@ -1,0 +1,11 @@
+[
+    {
+        "event_id": "evt-002",
+        "timestamp": "2026-11-27T10:02:00Z",
+        "source_ip": "192.0.2.30",
+        "detection": "Possible brute-force activity",
+        "failed_attempts": 100,
+        "severity": "high",
+        "rule_id": "AUTH-001"
+    }
+]

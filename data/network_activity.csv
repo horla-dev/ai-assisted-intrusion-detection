@@ -1,0 +1,7 @@
+event_id,source_ip,connections,unique_ports,failed_connections,bytes_sent,expected_label
+test-001,192.0.2.10,18,2,1,3500,benign
+test-002,192.0.2.20,25,3,2,5200,benign
+test-003,192.0.2.30,30,4,1,7100,benign
+test-004,192.0.2.40,450,85,390,25000,suspicious
+test-005,192.0.2.50,300,70,250,18000,suspicious
+test-006,192.0.2.60,500,95,420,30000,suspicious

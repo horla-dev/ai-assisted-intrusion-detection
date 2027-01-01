@@ -1,0 +1,96 @@
+{
+  "name": "AI Security Investigation Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "security-investigation",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b7c100f7-d627-447e-8826-8f728eb78995",
+      "name": "Webhook",
+      "webhookId": "5c77274a-79d1-4695-a142-2f1f140baf4c"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5000/investigate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"scenario\": \"synthetic-demo\"\n}",
+        "options": {
+          "timeout": 240000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "7d2db7b7-b456-495e-a0a8-4a5360a2bc39",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "d4d48e05-7945-4e40-b6a1-3bf4f2d83c77",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7b3cb286-cfd8-4496-8c81-24956fe23bf7",
+  "meta": {
+    "instanceId": "feb57b7b9987f58e71aad49f6b94ecc50bab3e350cd8654674b65848cea23d98"
+  },
+  "nodeGroups": [],
+  "id": "n2VZr7h9FROfsVl7",
+  "tags": []
+}

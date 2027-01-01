@@ -1,0 +1,106 @@
+{
+    "report_type": "AI-assisted security investigation",
+    "generated_at": "2026-12-10T23:24:53.118890+00:00",
+    "model": "qwen2.5:3b",
+    "runtime": "Ollama",
+    "local_api": "http://localhost:11434/api/chat",
+    "data_classification": "Synthetic",
+    "evidence_sources": {
+        "intrusion_detection": "detection_results.json",
+        "machine_learning": "anomaly_results.json",
+        "zeek_correlation": "zeek_correlation.json"
+    },
+    "evidence_summary": {
+        "data_classification": "Synthetic test data",
+        "scenario_relationship": "Independent examples; no common incident established",
+        "intrusion_findings": [
+            {
+                "event_id": "evt-002",
+                "timestamp": "2026-11-27T10:02:00Z",
+                "source_ip": "192.0.2.30",
+                "detection": "Possible brute-force activity",
+                "failed_attempts": 100,
+                "severity": "high",
+                "rule_id": "AUTH-001"
+            }
+        ],
+        "anomaly_findings": [
+            {
+                "event_id": "test-004",
+                "source_ip": "192.0.2.40",
+                "connections": 450,
+                "unique_ports": 85,
+                "failed_connections": 390,
+                "bytes_sent": 25000,
+                "anomaly_score": -0.0731,
+                "prediction": "anomaly",
+                "expected_label": "suspicious"
+            },
+            {
+                "event_id": "test-005",
+                "source_ip": "192.0.2.50",
+                "connections": 300,
+                "unique_ports": 70,
+                "failed_connections": 250,
+                "bytes_sent": 18000,
+                "anomaly_score": -0.0731,
+                "prediction": "anomaly",
+                "expected_label": "suspicious"
+            },
+            {
+                "event_id": "test-006",
+                "source_ip": "192.0.2.60",
+                "connections": 500,
+                "unique_ports": 95,
+                "failed_connections": 420,
+                "bytes_sent": 30000,
+                "anomaly_score": -0.0731,
+                "prediction": "anomaly",
+                "expected_label": "suspicious"
+            }
+        ],
+        "zeek_findings": [
+            {
+                "detection": "Possible port scan",
+                "source_ip": "192.0.2.40",
+                "destination_ip": "198.51.100.30",
+                "unique_ports": [
+                    21,
+                    22,
+                    23,
+                    25,
+                    80,
+                    443,
+                    8080
+                ],
+                "port_count": 7,
+                "connection_count": 7,
+                "start_timestamp": "2026-11-30T03:23:20.000921+00:00",
+                "evidence_uids": [
+                    "CPO8AgYkxxu76W619",
+                    "CtdRvk4RHOkFG3HJx7",
+                    "CaR8NCXRPqjsmjdb6",
+                    "CDp8kq3q2zlLuRk3h",
+                    "CPrNbwDoIT5RV9m02",
+                    "CJ0DON1l73cNqojAc",
+                    "CgGWWQ2J4TyhvTLpv3"
+                ],
+                "severity": "medium",
+                "explanation": "Multiple destination ports contacted within a short observation window.",
+                "uncertainty": "This pattern may also represent authorized network scanning."
+            }
+        ],
+        "zeek_protocol_counts": {
+            "connections": 9,
+            "dns": 1,
+            "http": 1
+        }
+    },
+    "llm_analysis": "### Intrusion Detection Findings\n\nNo findings.\n\n### Machine Learning Anomaly Findings\n\n1. **Event ID: test-004**\n   - **Source IP:** 192.0.2.40\n   - **Connections:** 450\n   - **Unique Ports:** 85\n   - **Failed Connections:** 390\n   - **Anomaly Score:** -0.0731\n   - **Prediction:** Anomaly\n   - **Expected Label:** Suspicious\n   - **Supporting Evidence:** The anomaly score is negative, indicating an anomaly under the configured model threshold. The number of connections and unique ports is significantly high, suggesting unusual activity.\n   - **Severity:** High\n   - **Justification:** The high anomaly score and the number of connections and unique ports are indicative of potential malicious activity, such as a port scan or a brute-force attack.\n   - **Possible Explanations:** The high anomaly score could be due to a legitimate port scan or a brute-force attack. However, the negative score suggests that the activity is anomalous.\n   - **Uncertainty:** The anomaly score is close to zero, which could indicate that the activity is close to the threshold. The activity could also be a result of legitimate network scanning.\n   - **Recommended Analyst Actions:** Investigate the source IP for further details, including the destination IPs and ports contacted. Monitor the network traffic for any unusual patterns or activities.\n\n2. **Event ID: test-005**\n   - **Source IP:** 192.0.2.50\n   - **Connections:** 300\n   - **Unique Ports:** 70\n   - **Failed Connections:** 250\n   - **Anomaly Score:** -0.0731\n   - **Prediction:** Anomaly\n   - **Expected Label:** Suspicious\n   - **Supporting Evidence:** The anomaly score is negative, indicating an anomaly under the configured model threshold. The number of connections and unique ports is significantly high, suggesting unusual activity.\n   - **Severity:** High\n   - **Justification:** The high anomaly score and the number of connections and unique ports are indicative of potential malicious activity, such as a port scan or a brute-force attack.\n   - **Possible Explanations:** The high anomaly score could be due to a legitimate port scan or a brute-force attack. However, the negative score suggests that the activity is anomalous.\n   - **Uncertainty:** The anomaly score is close to zero, which could indicate that the activity is close to the threshold. The activity could also be a result of legitimate network scanning.\n   - **Recommended Analyst Actions:** Investigate the source IP for further details, including the destination IPs and ports contacted. Monitor the network traffic for any unusual patterns or activities.\n\n3. **Event ID: test-006**\n   - **Source IP:** 192.0.2.60\n   - **Connections:** 500\n   - **Unique Ports:** 95\n   - **Failed Connections:** 420\n   - **Anomaly Score:** -0.0731\n   - **Prediction:** Anomaly\n   - **Expected Label:** Suspicious\n   - **Supporting Evidence:** The anomaly score is negative, indicating an anomaly under the configured model threshold. The number of connections and unique ports is significantly high, suggesting unusual activity.\n   - **Severity:** High\n   - **Justification:** The high anomaly score and the number of connections and unique ports are indicative of potential malicious activity, such as a port scan or a brute-force attack.\n   - **Possible Explanations:** The high anomaly score could be due to a legitimate port scan or a brute-force attack. However, the negative score suggests that the activity is anomalous.\n   - **Uncertainty:** The anomaly score is close to zero, which could indicate that the activity is close to the threshold. The activity could also be a result of legitimate network scanning.\n   - **Recommended Analyst Actions:** Investigate the source IP for further details, including the destination IPs and ports contacted. Monitor the network traffic for any unusual patterns or activities.\n\n### Zeek Correlation Findings\n\n1. **Event ID: CPO8AgYkxxu76W619**\n   - **Source IP:** 192.0.2.40\n   - **Destination IP:** 198.51.100.30\n   - **Destination Ports:** 21, 22, 23, 25, 80, 443, 8080\n   - **Start Timestamp:** 2026-11-30T03:23:20.000921+00:00\n   - **Evidence UID:** CPO8AgYkxxu76W619\n   - **Severity:** Medium\n   - **Explanation:** Multiple destination ports contacted within a short observation window.\n   - **Uncertainty:** This pattern may also represent authorized network scanning.\n   - **Existing Severity:** Medium\n   - **Supporting Evidence:** The event ID is part of the list of evidence UIDs for the Zeek correlation finding.\n\n2. **Event ID: CtdRvk4RHOkFG3HJx7**\n   - **Source IP:** 192.0.2.40\n   - **Destination IP:** 198.51.100.30\n   - **Destination Ports:** 21, 22, 23, 25, 80, 443, 8080\n   - **Start Timestamp:** 2026-11-30T03:23:20.000921+00:00\n   - **Evidence UID:** CtdRvk4RHOkFG3HJx7\n   - **Severity:** Medium\n   - **Explanation:** Multiple destination ports contacted within a short observation window.\n   - **Uncertainty:** This pattern may also represent authorized network scanning.\n   - **Existing Severity:** Medium\n   - **Supporting Evidence:** The event ID is part of the list of evidence UIDs for the Zeek correlation finding.\n\n3. **Event ID: CaR8NCXRPqjsmjdb6**\n   - **Source IP:** 192.0.2.40\n   - **Destination IP:** 198.51.100.30\n   - **Destination Ports:** 21, 22, 23, 25, 80, 443, 8080\n   - **Start Timestamp:** 2026-11-30T03:23:20.000921+00:00\n   - **Evidence UID:** CaR8NCXRPqjsmjdb6\n   - **Severity:** Medium\n   - **Explanation",
+    "token_usage": {
+        "input": 1124,
+        "output": 1500
+    },
+    "generation_stop_reason": "length",
+    "human_review_required": true
+}

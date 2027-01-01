@@ -1,0 +1,43 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# n8n local runtime
+.n8n/
+*.sqlite
+*.sqlite3
+
+# macOS files
+.DS_Store
+
+# Editor settings
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Previous pipeline versions
+investigation_pipeline_v*.py
+automation/audit-report.json

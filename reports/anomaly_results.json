@@ -1,0 +1,68 @@
+[
+    {
+        "event_id": "test-001",
+        "source_ip": "192.0.2.10",
+        "connections": 18,
+        "unique_ports": 2,
+        "failed_connections": 1,
+        "bytes_sent": 3500,
+        "anomaly_score": 0.0338,
+        "prediction": "normal",
+        "expected_label": "benign"
+    },
+    {
+        "event_id": "test-002",
+        "source_ip": "192.0.2.20",
+        "connections": 25,
+        "unique_ports": 3,
+        "failed_connections": 2,
+        "bytes_sent": 5200,
+        "anomaly_score": 0.091,
+        "prediction": "normal",
+        "expected_label": "benign"
+    },
+    {
+        "event_id": "test-003",
+        "source_ip": "192.0.2.30",
+        "connections": 30,
+        "unique_ports": 4,
+        "failed_connections": 1,
+        "bytes_sent": 7100,
+        "anomaly_score": 0.0994,
+        "prediction": "normal",
+        "expected_label": "benign"
+    },
+    {
+        "event_id": "test-004",
+        "source_ip": "192.0.2.40",
+        "connections": 450,
+        "unique_ports": 85,
+        "failed_connections": 390,
+        "bytes_sent": 25000,
+        "anomaly_score": -0.0731,
+        "prediction": "anomaly",
+        "expected_label": "suspicious"
+    },
+    {
+        "event_id": "test-005",
+        "source_ip": "192.0.2.50",
+        "connections": 300,
+        "unique_ports": 70,
+        "failed_connections": 250,
+        "bytes_sent": 18000,
+        "anomaly_score": -0.0731,
+        "prediction": "anomaly",
+        "expected_label": "suspicious"
+    },
+    {
+        "event_id": "test-006",
+        "source_ip": "192.0.2.60",
+        "connections": 500,
+        "unique_ports": 95,
+        "failed_connections": 420,
+        "bytes_sent": 30000,
+        "anomaly_score": -0.0731,
+        "prediction": "anomaly",
+        "expected_label": "suspicious"
+    }
+]
